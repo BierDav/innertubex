@@ -1690,13 +1690,14 @@ class SabrAudioStreamTest {
     @Test
     fun bodyDropPreservesProtectionUntilAcceptedWithOrWithoutLateToken() =
         runBlocking {
-            for ((allowance, accepted, lateToken) in listOf(
+            // DotKt 67: not a `for`.
+            listOf(
                 Triple(0, false, false),
                 Triple(3, false, false),
                 Triple(3, true, false),
                 Triple(0, false, true),
                 Triple(0, true, true),
-            )) {
+            ).forEach { (allowance, accepted, lateToken) ->
                 var requests = 0
                 val segmentEmitted = CompletableDeferred<Unit>()
                 val suppliedToken = CompletableDeferred<ByteArray>()
@@ -2758,7 +2759,8 @@ class SabrAudioStreamTest {
     @Test
     fun absentOrUnknownProtectionStatusCannotEvadeOmittedPendingBudget() =
         runBlocking {
-            for (status in listOf(null, 0)) {
+            // DotKt 67: not a `for`.
+            listOf(null, 0).forEach { status ->
                 var requests = 0
                 val diagnostics = mutableListOf<SabrResponseDiagnostics>()
                 val engine =

@@ -152,7 +152,8 @@ class InnerTubeExtractorTest {
     @Test
     fun prewarmPropagatesPlayerWarmupCancellationAndSessionChanges() =
         runBlocking {
-            for (changeSession in listOf(false, true)) {
+            // DotKt 66: not a `for`.
+            listOf(false, true).forEach { changeSession ->
                 val client = jsonClient(DIRECT_RESPONSE)
                 val innerTube = InnerTube(client, retryDelay = {}).also { it.cookie = "SAPISID=fixture" }
                 val cipher =
@@ -209,7 +210,8 @@ class InnerTubeExtractorTest {
     @Test
     fun unusedCipherPreparationDoesNotDelayOrFailDirectPlayback() =
         runBlocking {
-            for (failPreparation in listOf(false, true)) {
+            // DotKt 66: not a `for`.
+            listOf(false, true).forEach { failPreparation ->
                 val started = CompletableDeferred<Unit>()
                 val finished = CompletableDeferred<Unit>()
                 val cipher =
@@ -342,7 +344,8 @@ class InnerTubeExtractorTest {
     @Test
     fun accountOrLocaleChangeDuringCipherCancelsOrdinaryUploadExtraction() =
         runBlocking {
-            for (changeCookie in listOf(true, false)) {
+            // DotKt 66: not a `for`.
+            listOf(true, false).forEach { changeCookie ->
                 val client = jsonClient(DIRECT_RESPONSE.replace("?expire=", "?n=source&expire="))
                 val innerTube = InnerTube(client, retryDelay = {}).also { it.cookie = "SAPISID=original" }
                 val cipher =
@@ -2914,7 +2917,8 @@ class InnerTubeExtractorTest {
     @Test
     fun directVideoWaitsForHigherCipheredQualityAndRemainsAFallback() =
         runBlocking {
-            for (mode in listOf("solve", "reject", "throw")) {
+            // DotKt 66: not a `for`.
+            listOf("solve", "reject", "throw").forEach { mode ->
                 val response =
                     VIDEO_RESPONSE.replace(
                         "\"itag\":247,\"url\":\"https://r.googlevideo.com/videoplayback\"",
@@ -3014,7 +3018,8 @@ class InnerTubeExtractorTest {
     @Test
     fun malformedPreferredAudioStillUsesAValidAlternative() =
         runBlocking {
-            for (ciphered in listOf(false, true)) {
+            // DotKt 66: not a `for`.
+            listOf(false, true).forEach { ciphered ->
                 val badLocation =
                     if (ciphered) "\"signatureCipher\":\"encrypted\"" else "\"url\":\"https://r.googlevideo.com/invalid\""
                 val response =
@@ -3137,7 +3142,8 @@ class InnerTubeExtractorTest {
                         ContentHints(),
                     ),
                 )
-            for ((index, case) in cases.withIndex()) {
+            // DotKt 66: not a `for`.
+            cases.withIndex().forEach { (index, case) ->
                 val (response, fallback, hints) = case
                 val client = jsonClient(response)
                 val tube = InnerTube(client, retryDelay = {})
@@ -3194,7 +3200,8 @@ class InnerTubeExtractorTest {
     @Test
     fun preRollWaitCannotReturnAnExpiredDirectOrCipheredStream() =
         runBlocking {
-            for (ciphered in listOf(false, true)) {
+            // DotKt 66: not a `for`.
+            listOf(false, true).forEach { ciphered ->
                 val response =
                     DIRECT_RESPONSE
                         .replace("expire=9999999999", "expire=1001")
@@ -3293,7 +3300,8 @@ class InnerTubeExtractorTest {
     @Test
     fun expiryDuringAProbeReselectsALiveFormatInTheSameResponse() =
         runBlocking {
-            for (ciphered in listOf(false, true)) {
+            // DotKt 66: not a `for`.
+            listOf(false, true).forEach { ciphered ->
                 var currentTime = Instant.fromEpochSeconds(1000)
                 val location =
                     if (ciphered) "\"signatureCipher\":\"synthetic\"" else "\"url\":\"https://r.googlevideo.com/videoplayback?expire=1001\""
@@ -3345,7 +3353,8 @@ class InnerTubeExtractorTest {
     @Test
     fun rejectedFirstResponseStillRequestsTheNextClient() =
         runBlocking {
-            for (firstUrl in listOf("https://r.googlevideo.com/videoplayback?expire=900", "https://r.googlevideo.com/invalid")) {
+            // DotKt 66: not a `for`.
+            listOf("https://r.googlevideo.com/videoplayback?expire=900", "https://r.googlevideo.com/invalid").forEach { firstUrl ->
                 val requests = mutableListOf<String>()
                 val engine =
                     MockEngine { request ->
@@ -3402,8 +3411,10 @@ class InnerTubeExtractorTest {
     @Test
     fun tvDiscoveryComparesQualityOnlyAgainstALiveBaseline() =
         runBlocking {
-            for (baselineExpiry in listOf(1001L, 1100L)) {
-                for (candidateBitrate in listOf(128000, 96000)) {
+            // DotKt 66: not a `for`.
+            listOf(1001L, 1100L).forEach { baselineExpiry ->
+                // DotKt 66: not a `for`.
+                listOf(128000, 96000).forEach { candidateBitrate ->
                     var currentTime = Instant.fromEpochSeconds(1000)
                     var bearerRequests = 0
                     val engine =

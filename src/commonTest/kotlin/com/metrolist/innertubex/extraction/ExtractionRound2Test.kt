@@ -47,7 +47,8 @@ class ExtractionRound2Test {
     @Test
     fun undecipherablePlayableResponsesAreNotMisclassifiedAsExplicitRestrictions() =
         runBlocking {
-            for (explicit in listOf(false, true)) {
+            // DotKt 66: not a `for`.
+            listOf(false, true).forEach { explicit ->
                 val client = client { DIRECT.replace("videoplayback?id=", "videoplayback?n=challenge&id=") }
                 val cipher =
                     object : ExtractionCipherService by NoCipher {

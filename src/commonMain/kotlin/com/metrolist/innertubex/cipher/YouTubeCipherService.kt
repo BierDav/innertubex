@@ -474,13 +474,14 @@ class YouTubeCipherService(
                 activeDownload.complete(playerCode)
                 return playerCode
             } catch (e: Exception) {
+                val failure = e // DotKt 64: a lambda in a catch block cannot read the exception.
                 withContext(NonCancellable) {
                     // Wake waiters before contending on the cache lock during cancellation cleanup.
-                    activeDownload.completeExceptionally(e)
+                    activeDownload.completeExceptionally(failure)
                     cacheMutex.withLock {
                         if (generation == disposeGeneration && playerCodeDownloads[playerUrl] === activeDownload) {
                             playerCodeDownloads.remove(playerUrl)
-                            if (e !is CancellationException) {
+                            if (failure !is CancellationException) {
                                 playerCodeFailures.remove(playerUrl)
                                 playerCodeFailures[playerUrl] = TimeSource.Monotonic.markNow()
                                 while (playerCodeFailures.size >
@@ -492,7 +493,7 @@ class YouTubeCipherService(
                         }
                     }
                 }
-                throw e
+                throw failure
             }
         }
     }

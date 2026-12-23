@@ -530,8 +530,9 @@ class RemotePlayerConfigStore private constructor(
                 activeDownload.complete(result)
                 return result
             } catch (e: Exception) {
+                val failure = e // DotKt 64: a lambda in a catch block cannot read the exception.
                 withContext(NonCancellable) {
-                    activeDownload.completeExceptionally(e)
+                    activeDownload.completeExceptionally(failure)
                     mutex.withLock {
                         if (legacyTimestampDownloads[key] === activeDownload) legacyTimestampDownloads.remove(key)
                     }

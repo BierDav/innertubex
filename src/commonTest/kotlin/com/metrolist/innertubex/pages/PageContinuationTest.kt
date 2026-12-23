@@ -25,8 +25,10 @@ class PageContinuationTest {
     @Test
     fun allContinuationRequestsKeepResponseVisitorWithoutChangingSession() =
         runBlocking {
-            for (regionOverride in listOf(false, true)) {
-                for (kind in listOf("sections", "items", "episodes", "search", "queue")) {
+            // DotKt 67: not a `for`.
+            listOf(false, true).forEach { regionOverride ->
+                // DotKt 67: not a `for`.
+                listOf("sections", "items", "episodes", "search", "queue").forEach { kind ->
                     var initialPages = 0
                     var continuations = 0
                     val engine =

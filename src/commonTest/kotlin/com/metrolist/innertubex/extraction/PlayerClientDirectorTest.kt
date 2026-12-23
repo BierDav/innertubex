@@ -460,7 +460,8 @@ class PlayerClientDirectorTest {
     @Test
     fun bootstrappedVisitorIsRetainedForTokenizedResponse() =
         runBlocking {
-            for (forced in listOf(false, true)) {
+            // DotKt 66: not a `for`.
+            listOf(false, true).forEach { forced ->
                 val sentVisitors = mutableListOf<String?>()
                 val client =
                     HttpClient(
@@ -947,7 +948,8 @@ class PlayerClientDirectorTest {
     @Test
     fun unavailablePoTokenIsRequestedOnlyOncePerIdentityAcrossBatches() =
         runBlocking {
-            for (throwFromProvider in listOf(false, true)) {
+            // DotKt 66, 67: not a `for`.
+            listOf(false, true).forEach { throwFromProvider ->
                 val client = client { PLAYER_RESPONSE }
                 val innerTube =
                     InnerTube(client, retryDelay = {}).also {
@@ -1019,7 +1021,8 @@ class PlayerClientDirectorTest {
     @Test
     fun failedMatchingPrefetchIsNotMintedAgain() =
         runBlocking {
-            for (timeout in listOf(false, true)) {
+            // DotKt 66: not a `for`.
+            listOf(false, true).forEach { timeout ->
                 var tokenRequests = 0
                 val provider =
                     object : TokenProvider {

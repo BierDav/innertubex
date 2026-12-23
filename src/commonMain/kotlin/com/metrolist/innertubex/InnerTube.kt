@@ -1757,7 +1757,8 @@ class InnerTube(
                     }
                     setBody(
                         object : OutgoingContent.ReadChannelContent() {
-                            override val contentLength: Long = contentLength
+                            // DotKt 70: with the type Long, callers read the base class's null.
+                            override val contentLength: Long? = contentLength
                             override val contentType: ContentType = ContentType.Application.FormUrlEncoded
 
                             override fun readFrom(): ByteReadChannel = content()

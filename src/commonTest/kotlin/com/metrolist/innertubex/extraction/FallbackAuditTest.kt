@@ -85,7 +85,8 @@ class FallbackAuditTest {
     @Test
     fun providerLocalTimeoutsKeepBaselineAndCallerTimeoutStillCancels() =
         runBlocking {
-            for (duringValidation in listOf(false, true)) {
+            // DotKt 66: not a `for`.
+            listOf(false, true).forEach { duringValidation ->
                 val client = client { DIRECT }
                 val tube = InnerTube(client, retryDelay = {})
                 val provider =
@@ -148,7 +149,8 @@ class FallbackAuditTest {
     @Test
     fun staleConfigFailuresDoNotOverrideALaterPlayableResponse() =
         runBlocking {
-            for (embeddedFails in listOf(false, true)) {
+            // DotKt 66: not a `for`.
+            listOf(false, true).forEach { embeddedFails ->
                 val client = client { DIRECT.replace("r.googlevideo.com", "invalid.test") }
                 val tube = InnerTube(client, retryDelay = {}).also { it.cookie = "SAPISID=fixture" }
                 var configCalls = 0

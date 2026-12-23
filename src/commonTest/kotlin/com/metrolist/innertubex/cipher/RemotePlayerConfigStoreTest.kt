@@ -488,7 +488,8 @@ class RemotePlayerConfigStoreTest {
     @Test
     fun failureRefreshCooldownsUseMonotonicTimeAcrossWallClockRollback() =
         runBlocking {
-            for (streamRejection in listOf(false, true)) {
+            // DotKt 67: not a `for`.
+            listOf(false, true).forEach { streamRejection ->
                 var wallTime = 1_000L
                 var elapsedTime = 0L
                 val engine = MockEngine { respondOk(TABLE) }
@@ -536,7 +537,8 @@ class RemotePlayerConfigStoreTest {
     @Test
     fun backwardsInjectedCooldownClockResetsReservations() =
         runBlocking {
-            for (streamRejection in listOf(false, true)) {
+            // DotKt 67: not a `for`.
+            listOf(false, true).forEach { streamRejection ->
                 var now = 1_000L
                 val engine = MockEngine { respondOk(TABLE) }
                 val client = HttpClient(engine)
